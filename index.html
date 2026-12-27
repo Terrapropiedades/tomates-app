@@ -6251,10 +6251,12 @@ function orderTotalBreakHtml(sub, dsc){
     const ing = ingredientById(ingId);
     const catInfo = readCategorySelection('pu');
     try{
+      const sup = await resolveSupplier('pu');
       await TOM.rpc('register_purchase', { p_data: {
         ingredientId: ingId, ingredientName: ing?ing.name:'', unit: ing?ing.unit:'',
         qty, totalCost,
-        provider: document.getElementById('puProvider').value.trim(),
+        provider: sup.provider, 
+        supplierId: sup.supplierId,
         date: document.getElementById('puDate').value || todayStr(),
         paymentMethod: document.getElementById('puPayMethod').value,
         category: catInfo.categoryName, subcategory: catInfo.subcategoryName,
